@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Le Landeron · Carport solaire Alouettes 5 : maquette 3D, budget, carte CA et CEL · Climacy</title>
+<link rel="icon" type="image/svg+xml" href="/assets/Climacy_flavicon.svg" />
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1317; }
+  #cadre { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  p { margin: 0; padding: 24px; text-align: center; color: #e9eef2;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<!-- La page complète du carport (maquette 3D, budget, carte CA et CEL) est un fichier autonome
+     déposé dans ce même dossier (public/landeroncp/) sous le nom index_1.html.
+     Cette page l'affiche en plein écran sous l'adresse /landeroncp/ et lui transmet l'onglet
+     demandé : #maquette, #budget ou #carte. -->
+<iframe id="cadre" title="Carport solaire Alouettes 5, Le Landeron : maquette 3D, budget, carte CA et CEL" allowfullscreen></iframe>
+<noscript><p>Cette page a besoin de JavaScript. <a href="index_1.html">Ouvrir la maquette du carport</a></p></noscript>
+<script>
+  var FICHIER = 'index_1.html';
+  var cadre = document.getElementById('cadre');
+  function afficher() { cadre.src = FICHIER + location.hash; }
+  window.addEventListener('hashchange', afficher);
+  afficher();
+</script>
+</body>
+</html>
