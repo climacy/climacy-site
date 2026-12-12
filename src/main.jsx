@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Site, PAGES, ROUTES } from '../pages/site.jsx';
+import { PageMaquette3D } from '../pages/maquette3d.jsx';
 import '../climacy.css';
+
+// Page /3d/ (maquettes 3D de rénovation), ajoutée sans modifier pages/site.jsx.
+PAGES.maquette3d = PageMaquette3D;
 
 const PATH_TO_ROUTE = {
   '/': 'accueil',
@@ -15,6 +19,7 @@ const PATH_TO_ROUTE = {
   '/ppe/': 'ppe',
   '/financement/': 'financement',
   '/renomize/': 'renomize',
+  '/3d/': 'maquette3d',
   '/ressources/': 'ressources',
   '/a-propos/': 'apropos',
   '/contact/': 'contact',
@@ -48,12 +53,22 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const extra = { architectes: 'Architectes', ppe: 'PPE et régies' };
+    const extra = { architectes: 'Architectes', ppe: 'PPE et régies', maquette3d: 'Maquette 3D de rénovation' };
     const current = ROUTES.find((item) => item.id === route);
     document.title = `Climacy · ${extra[route] || current?.label || 'Accueil'}`;
   }, [route]);
 
   return <Site route={route} heroMedia="video" />;
+}
+
+// Depuis /3d/, le formulaire de contact arrive avec le message de commande déjà rédigé.
+function prefillMaquetteRequest() {
+  const params = new URLSearchParams(window.location.search);
+  if (normalizePath(window.location.pathname) !== '/contact/' || !params.get('maquette')) return;
+  const message = document.querySelector('.contact-form textarea[name="message"]');
+  if (!message || message.value) return;
+  const options = params.get('options');
+  message.value = 'Je souhaite commander une maquette 3D' + (options ? ' avec : ' + options : '') + '.\nAdresse du projet : ';
 }
 
 createRoot(document.getElementById('root')).render(
@@ -80,3 +95,4 @@ window.addEventListener('resize', fitStage, { passive: true });
 window.addEventListener('load', fitStage, { once: true });
 document.fonts?.ready.then(fitStage);
 requestAnimationFrame(() => requestAnimationFrame(fitStage));
+requestAnimationFrame(() => requestAnimationFrame(prefillMaquetteRequest));

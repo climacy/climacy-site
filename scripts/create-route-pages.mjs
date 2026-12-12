@@ -59,6 +59,11 @@ const routes = [
     description: 'Maquette 3D interactive d’une rénovation énergétique à La Tour-de-Peilz : toiture entièrement solaire, façade préfabriquée active et isolation périphérique.',
   },
   {
+    path: '/3d/',
+    title: 'Maquette 3D de votre projet de rénovation · Climacy',
+    description: 'Architectes, ingénieurs, communes et propriétaires : votre projet de rénovation en maquette 3D en ligne en moins de 48 h, dès 250 CHF, avec variantes, budget, rentabilité CEL et bilan thermique.',
+  },
+  {
     path: '/ressources/',
     title: 'Questions fréquentes sur les tuiles solaires · Climacy',
     description: 'Réponses aux questions fréquentes sur l’intégration, la performance, l’entretien et le financement des tuiles solaires Climacy.',
