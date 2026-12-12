@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Arrow } from '../util.jsx';
 import './maquette3d.css';
 
@@ -107,9 +107,21 @@ function MaqConfigurator() {
   );
 }
 
+// Le site déclare <base href="/"> : un lien « #tarifs » mènerait à l'accueil.
+// On fait donc défiler la page nous-mêmes jusqu'à la section des tarifs.
+function scrollToTarifs(event) {
+  if (event) event.preventDefault();
+  document.getElementById('tarifs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function PageMaquette3D() {
   const [ex, setEx] = useState(MAQ_EXAMPLES[0].id);
   const current = MAQ_EXAMPLES.find((e) => e.id === ex);
+  useEffect(() => {
+    if (window.location.hash !== '#tarifs') return undefined;
+    const timer = setTimeout(() => document.getElementById('tarifs')?.scrollIntoView({ block: 'start' }), 600);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <div className="maq-page">
       <section className="pro-intro first maq-hero">
@@ -121,7 +133,7 @@ function PageMaquette3D() {
           <div><strong className="disp">Photos + plans</strong><span>photos de l’extérieur, plans si existants</span></div>
         </div>
         <div className="maq-hero-cta">
-          <a className="btn btn-lg btnlink" href="#tarifs">Voir les tarifs <Arrow /></a>
+          <a className="btn btn-lg btnlink" href="/3d/#tarifs" onClick={scrollToTarifs}>Voir les tarifs <Arrow /></a>
           <span className="maq-from">Dès <strong className="disp">{chf(MAQ_BASE)}</strong></span>
         </div>
       </section>
